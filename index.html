@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Simulator Ultra - Priana Fix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+
+<div class="iphone">
+    <div class="screen">
+        <div class="status-bar">
+            <span id="stat-time">09:41</span>
+<div class="stat-icons">
+    <div class="icon-signal">
+        <span></span><span></span><span></span><span></span>
+    </div>
+    
+    <div class="icon-wifi">
+        <div class="wifi-arc wifi-1"></div>
+        <div class="wifi-arc wifi-2"></div>
+        <div class="wifi-dot"></div>
+    </div>
+
+    <div class="icon-batt"></div>
+</div>
+
+        </div>
+
+
+        <div class="layer" id="lock-screen">
+            <div class="lock-content">
+                <h1 id="lock-clock">09:41</h1>
+                <p id="lock-date">Rabu, 8 April</p>
+                
+                <div class="pin-area">
+                    <p>Masukkan Kata Sandi</p>
+                    <div class="pin-dots" id="pin-dots">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="keypad">
+                        <button onclick="pressPin('1')">1</button>
+                        <button onclick="pressPin('2')">2</button>
+                        <button onclick="pressPin('3')">3</button>
+                        <button onclick="pressPin('4')">4</button>
+                        <button onclick="pressPin('5')">5</button>
+                        <button onclick="pressPin('6')">6</button>
+                        <button onclick="pressPin('7')">7</button>
+                        <button onclick="pressPin('8')">8</button>
+                        <button onclick="pressPin('9')">9</button>
+                        <button></button>
+                        <button onclick="pressPin('0')">0</button>
+                        <button onclick="delPin()">⌫</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<div class="home-wrapper" id="home-screen" style="display:none;">
+    <div class="pages-container" id="pages-slider">
+        <div class="page">
+            <div class="apps-grid">
+                <div class="app" onclick="openApp('phone')"><div class="icon green">📞</div><span>Telepon</span></div>
+                <div class="app" onclick="openApp('camera')"><div class="icon gray">📷</div><span>Kamera</span></div>
+                <div class="app" onclick="openApp('msg')"><div class="icon blue">💬</div><span>Pesan</span></div>
+                <div class="app" onclick="openApp('settings')"><div class="icon gray">⚙️</div><span>Pengaturan</span></div>
+            </div>
+        </div>
+        <div class="page">
+            <div class="apps-grid">
+                <div class="app" onclick="openApp('calc')"><div class="icon orange">➕</div><span>Kalkulator</span></div>
+                <div class="app" onclick="openApp('music')"><div class="icon blue">🎵</div><span>Music</span></div>
+                <div class="app" onclick="openApp('gallery')"><div class="icon green">🖼️</div><span>Galeri</span></div>
+                                <div class="app" onclick="openApp('phone')"><div class="icon green">📞</div><span>Telepon</span></div>
+            </div>
+        </div>
+        <div class="page">
+            <div class="apps-grid">
+                <div class="app" onclick="openApp('file')"><div class="icon purple">📂</div><span>File</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dots-container">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</div>
+            <div class="dots-container">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <div id="app-window" class="app-window">
+            <div class="app-header" id="app-title">Aplikasi</div>
+            <div class="app-body">Konten aplikasi...</div>
+        </div>
+
+        <div class="home-bar" onclick="goHome()"></div>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

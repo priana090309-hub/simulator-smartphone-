@@ -1,0 +1,189 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+    background: #1a1a1a; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    overflow: hidden; 
+    font-family: -apple-system, sans-serif; 
+}
+
+.iphone { 
+    width: 90vw; 
+    max-width: 360px; 
+    height: 94vh; 
+    max-height: 760px; 
+    background: #000; 
+    border-radius: 45px; 
+    padding: 10px; 
+    border: 3px solid #333; 
+    position: relative; 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.screen { 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 35px; 
+    overflow: hidden; 
+    position: relative; 
+    /* BACKGROUND LAUTAN AESTHETIC */
+    background: url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=1920&auto=format&fit=crop') center/cover; 
+}
+
+/* STATUS BAR */
+/* STATUS BAR */
+.status-bar { 
+    position: absolute; 
+    top: 0; 
+    width: 100%; 
+    padding: 15px 25px 0; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    color: white; 
+    font-size: 13px; 
+    font-weight: 600; 
+    z-index: 5000; 
+}
+
+.stat-icons { display: flex; gap: 6px; align-items: flex-end; }
+
+/* SINYAL (BATANG NYATA) */
+.icon-signal {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 12px;
+}
+.icon-signal span {
+    width: 3px;
+    background: white;
+    border-radius: 1px;
+}
+.icon-signal span:nth-child(1) { height: 40%; }
+.icon-signal span:nth-child(2) { height: 60%; }
+.icon-signal span:nth-child(3) { height: 80%; }
+.icon-signal span:nth-child(4) { height: 100%; }
+
+/* WIFI (LENGKUNGAN NYATA) */
+.icon-wifi {
+    width: 16px;
+    height: 12px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+/* Membuat lengkungan wifi pake border-top */
+.wifi-arc {
+    position: absolute;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+}
+.wifi-1 { width: 16px; height: 16px; top: 0; }
+.wifi-2 { width: 10px; height: 10px; top: 4px; }
+.wifi-dot { 
+    width: 4px; height: 4px; 
+    background: white; border-radius: 50%; 
+    position: absolute; bottom: 0; 
+}
+
+/* BATERAI */
+.icon-batt { 
+    width: 22px; height: 11px; 
+    border: 1.5px solid rgba(255,255,255,0.8); 
+    border-radius: 3px; position: relative; 
+    margin-left: 2px;
+}
+.icon-batt::after { 
+    content: ''; position: absolute; 
+    top: 2px; right: 2px; bottom: 2px; left: 2px;
+    background: white; border-radius: 1px; width: 14px;
+}
+/* Ujung baterai */
+.icon-batt::before {
+    content: ''; position: absolute;
+    right: -4px; top: 3px; width: 2px; height: 4px;
+    background: rgba(255,255,255,0.8); border-radius: 0 1px 1px 0;
+}
+
+
+/* LAYERS */
+.layer { position: absolute; inset: 0; transition: 0.5s ease; }
+#lock-screen {
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+#lock-clock { font-size: 60px; font-weight: 200; }
+
+.pin-dots { display: flex; gap: 15px; justify-content: center; margin: 15px 0; }
+.pin-dots span { width: 12px; height: 12px; border: 1.5px solid white; border-radius: 50%; transition: 0.2s; }
+.pin-dots span.fill { background: white; }
+
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.keypad button { 
+    width: 60px; height: 60px; border-radius: 50%; border: none; 
+    background: rgba(255,255,255,0.2); color: white; font-size: 20px; cursor: pointer;
+}
+
+/* HOME SCREEN SLIDER */
+.home-wrapper { width: 100%; height: 100%; padding-top: 60px; position: relative; }
+
+.pages-container { 
+    display: flex; 
+    width: 300%; 
+    height: 100%; 
+    transition: transform 0.4s cubic-bezier(0.1, 0.7, 0.1, 1); 
+    cursor: grab; 
+    touch-action: pan-y;
+}
+
+.page { width: 33.333%; height: 100%; padding: 20px; flex-shrink: 0; }
+.apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 10px; }
+
+.app { text-align: center; color: white; font-size: 11px; cursor: pointer; }
+.icon { 
+    width: 60px; height: 60px; border-radius: 14px; margin: 0 auto 5px; 
+    display: flex; align-items: center; justify-content: center; 
+    font-size: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.green { background: linear-gradient(#5ef07e, #22c55e); } 
+.blue { background: linear-gradient(#38bdf8, #0284c7); } 
+.orange { background: linear-gradient(#fbbf24, #d97706); } 
+.gray { background: linear-gradient(#9ca3af, #4b5563); } 
+.purple { background: linear-gradient(#c084fc, #7c3aed); }
+
+/* TITIK DOTS TETAP DIAM */
+.dots-container { 
+    position: absolute; 
+    bottom: 110px; 
+    width: 100%; 
+    display: flex; 
+    justify-content: center; 
+    gap: 8px; 
+    z-index: 100; /* Supaya selalu di atas slider */
+}
+.dot { width: 7px; height: 7px; background: rgba(255,255,255,0.3); border-radius: 50%; transition: 0.3s; }
+.dot.active { background: white; }
+
+/* WINDOW APLIKASI */
+.app-window { position: absolute; inset: 0; background: #fff; z-index: 4000; display: none; animation: slideUp 0.3s ease-out; }
+.app-header { padding: 45px 20px 10px; font-weight: bold; font-size: 18px; border-bottom: 1px solid #eee; color: #000; }
+.app-body { padding: 20px; color: #333; text-align: center; }
+
+.home-bar { 
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); 
+    width: 120px; height: 5px; background: white; border-radius: 10px; z-index: 6000; cursor: pointer;
+}
+
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
